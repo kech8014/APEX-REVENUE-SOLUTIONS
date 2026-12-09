@@ -183,10 +183,7 @@ export default function ContactPage() {
       <section className="section">
         <div className="container split split--top">
           <Reveal>
-            <span className="eyebrow">Before you reach out</span>
-            <h2 className="h2" style={{ margin: "16px 0 20px" }}>
-              Quick answers.
-            </h2>
+            <h2 className="h2" style={{ margin: "0 0 20px" }}>FAQ</h2>
             <p className="lead">
               More questions? See the full <Link href="/faq" className="link-arrow">FAQ</Link>
             </p>

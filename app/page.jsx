@@ -277,10 +277,7 @@ export default function Home() {
       <section className="section">
         <div className="container split split--top">
           <Reveal>
-            <span className="eyebrow">FAQ</span>
-            <h2 className="h2" style={{ margin: "20px 0 24px" }}>
-              Questions practices ask us.
-            </h2>
+            <h2 className="h2" style={{ margin: "0 0 24px" }}>FAQ</h2>
             <p className="lead">Have a question that isn’t covered here? Our team is happy to help.</p>
             <div className="mt-lg">
               <Link href="/faq" className="link-arrow">

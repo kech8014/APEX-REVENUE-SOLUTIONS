@@ -64,10 +64,7 @@ export default function CostCalculatorPage() {
       <section className="section section--gray">
         <div className="container split split--top">
           <Reveal>
-            <span className="eyebrow">Pricing questions</span>
-            <h2 className="h2" style={{ margin: "20px 0 24px" }}>
-              How billing costs work.
-            </h2>
+            <h2 className="h2" style={{ margin: "0 0 24px" }}>FAQ</h2>
             <p className="lead">The questions practices ask most when comparing in-house and outsourced billing.</p>
           </Reveal>
           <Reveal delay={0.1}>
