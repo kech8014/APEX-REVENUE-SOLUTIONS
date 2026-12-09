@@ -10,6 +10,7 @@ import CTA from "./CTA";
 import FaqList from "./FaqList";
 import ServiceTiles from "./ServiceTiles";
 import PointTabs from "./PointTabs";
+import CalculatorSection from "./CalculatorSection";
 
 const num = (i) => String(i + 1).padStart(2, "0");
 
@@ -136,11 +137,14 @@ function More({ slug, kind }) {
 
 function Closing({ service, kind }) {
   return (
-    <CTA
-      showServicesLink={false}
-      title={kind === "location" ? `Talk to us about billing in ${service.title}.` : kind === "specialty" ? `Talk to us about ${service.title.toLowerCase()} billing.` : `Talk to us about ${service.title.toLowerCase()}.`}
-      text="Start with a consultation. We’ll review how your revenue cycle runs today and recommend where support will make the biggest difference."
-    />
+    <>
+      {kind === "specialty" && <CalculatorSection specialty={service.title} />}
+      <CTA
+        showServicesLink={false}
+        title={kind === "location" ? `Talk to us about billing in ${service.title}.` : kind === "specialty" ? `Talk to us about ${service.title.toLowerCase()} billing.` : `Talk to us about ${service.title.toLowerCase()}.`}
+        text="Start with a consultation. We’ll review how your revenue cycle runs today and recommend where support will make the biggest difference."
+      />
+    </>
   );
 }
 

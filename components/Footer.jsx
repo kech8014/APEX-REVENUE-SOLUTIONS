@@ -45,6 +45,9 @@ export default function Footer() {
               <Link href="/locations">Locations</Link>
             </li>
             <li>
+              <Link href="/cost-calculator">Cost Calculator</Link>
+            </li>
+            <li>
               <Link href="/contact">Contact</Link>
             </li>
           </ul>

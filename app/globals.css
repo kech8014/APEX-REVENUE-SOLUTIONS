@@ -5832,3 +5832,18 @@ html[data-scroll-dir="down"] .header {
   grid-auto-rows: 1fr;
   align-content: stretch;
 }
+
+/* Phones: contact hero stacks (the v2 rule's 420px form column overflowed) */
+@media (max-width: 960px) {
+  .contact-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+
+/* Phones: no services pop-up; it covered the heading and buttons */
+@media (max-width: 760px) {
+  .svc-pop {
+    display: none;
+  }
+}
