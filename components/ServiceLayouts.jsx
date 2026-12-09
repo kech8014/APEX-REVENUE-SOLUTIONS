@@ -9,6 +9,7 @@ import Icon from "./Icon";
 import CTA from "./CTA";
 import FaqList from "./FaqList";
 import ServiceTiles from "./ServiceTiles";
+import PointTabs from "./PointTabs";
 
 const num = (i) => String(i + 1).padStart(2, "0");
 
@@ -151,7 +152,7 @@ function Hero({ service, d, picture, kind }) {
       lead={service.short}
       image={picture}
       crumb={service.title}
-      variant={d.hero === "full" ? "full" : undefined}
+      variant={d.hero && d.hero !== "split" ? d.hero : undefined}
     />
   );
 }
@@ -299,11 +300,10 @@ function Stacked({ service, d, picture, kind }) {
           </div>
         </div>
       </section>
-      <section className="svc-band">
-        <img src={picture} alt="" loading="lazy" />
-        <div className="svc-band__text container">
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container" style={{ maxWidth: 980 }}>
           <Reveal>
-            <p className="svc-statement">{d.insight}</p>
+            <p className="svc-callout">{d.insight}</p>
           </Reveal>
         </div>
       </section>
@@ -323,11 +323,192 @@ function Stacked({ service, d, picture, kind }) {
   );
 }
 
+// Layout 5: intro, then tabs for the key points.
+function Tabs({ service, d, picture, kind }) {
+  const c = copyFor(kind, service);
+  return (
+    <>
+      <Hero service={service} d={d} picture={picture} kind={kind} />
+      <section className="section">
+        <div className="container split">
+          <Reveal className="media media--wide media--mono media--wipe">
+            <img src={picture} alt={`${service.title} for medical practices`} loading="lazy" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <IntroIcon service={service} />
+            <span className="eyebrow" style={{ display: "block" }}>{c.introEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}</h2>
+            <p className="lead">{d.intro}</p>
+          </Reveal>
+        </div>
+      </section>
+      <section className="section section--gray">
+        <div className="container">
+          <Reveal>
+            <span className="eyebrow">{c.stepsEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 40px" }}>{c.stepsTitle}</h2>
+          </Reveal>
+          <Reveal><PointTabs items={d.steps} /></Reveal>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <span className="eyebrow">{c.includedEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 36px" }}>{c.includedTitle}</h2>
+          </Reveal>
+          <Reveal><Included service={service} columns="repeat(auto-fit, minmax(260px, 1fr))" /></Reveal>
+        </div>
+      </section>
+      <Questions faqs={d.faqs} title="Questions we hear." />
+      <More slug={service.slug} kind={kind} />
+      <Closing service={service} kind={kind} />
+    </>
+  );
+}
+
+// Layout 6: sticky photo beside an expanding list of the key points.
+function Accordion({ service, d, picture, kind }) {
+  const c = copyFor(kind, service);
+  return (
+    <>
+      <Hero service={service} d={d} picture={picture} kind={kind} />
+      <section className="section">
+        <div className="container svc-split">
+          <Reveal className="svc-split__media">
+            <div className="media media--tall media--mono">
+              <img src={picture} alt={`${service.title} for medical practices`} loading="lazy" />
+            </div>
+          </Reveal>
+          <div>
+            <Reveal>
+              <IntroIcon service={service} />
+              <span className="eyebrow" style={{ display: "block" }}>{c.introEyebrow}</span>
+              <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}</h2>
+              <p className="lead" style={{ marginBottom: 36 }}>{d.intro}</p>
+            </Reveal>
+            <Reveal>
+              <FaqList items={d.steps.map((st) => ({ q: st.title, a: st.text }))} />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+      <section className="section section--gray">
+        <div className="container">
+          <Reveal>
+            <span className="eyebrow">{c.includedEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 36px" }}>{c.includedTitle}</h2>
+          </Reveal>
+          <Reveal><Included service={service} /></Reveal>
+        </div>
+      </section>
+      <Questions faqs={d.faqs} title="Before you ask." />
+      <More slug={service.slug} kind={kind} />
+      <Closing service={service} kind={kind} />
+    </>
+  );
+}
+
+// Layout 7: a centered introduction, then big numerals.
+function BigNumbers({ service, d, picture, kind }) {
+  const c = copyFor(kind, service);
+  return (
+    <>
+      <Hero service={service} d={d} picture={picture} kind={kind} />
+      <section className="section">
+        <div className="container" style={{ maxWidth: 900, textAlign: "center" }}>
+          <Reveal>
+            <IntroIcon service={service} />
+            <span className="eyebrow" style={{ display: "block" }}>{c.introEyebrow}</span>
+            <p className="svc-bigintro">{d.intro}</p>
+          </Reveal>
+        </div>
+      </section>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="svc-big">
+            {d.steps.map((st, i) => (
+              <Reveal key={st.title} className="svc-big__item" delay={i * 0.06}>
+                <span className="svc-big__num">{num(i)}</span>
+                <div>
+                  <h3>{st.title}</h3>
+                  <p>{st.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section section--gray">
+        <div className="container">
+          <Reveal>
+            <span className="eyebrow">{c.includedEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 36px" }}>{c.includedTitle}</h2>
+          </Reveal>
+          <Reveal><Included service={service} columns="repeat(auto-fit, minmax(280px, 1fr))" /></Reveal>
+        </div>
+      </section>
+      <Questions faqs={d.faqs} title="Common questions." />
+      <More slug={service.slug} kind={kind} />
+      <Closing service={service} kind={kind} />
+    </>
+  );
+}
+
+// Layout 8: a tall sticky photo on the left, content scrolling on the right.
+function SplitScreen({ service, d, picture, kind }) {
+  const c = copyFor(kind, service);
+  return (
+    <>
+      <Hero service={service} d={d} picture={picture} kind={kind} />
+      <section className="section">
+        <div className="container svc-split svc-split--rev">
+          <div>
+            <Reveal>
+              <IntroIcon service={service} />
+              <span className="eyebrow" style={{ display: "block" }}>{c.introEyebrow}</span>
+              <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}</h2>
+              <p className="lead">{d.intro}</p>
+            </Reveal>
+            <div className="svc-rows" style={{ marginTop: 40 }}>
+              {d.steps.map((st, i) => (
+                <Reveal key={st.title} className="svc-row" delay={i * 0.05}>
+                  <span className="svc-row__num">{num(i)}</span>
+                  <div>
+                    <h3>{st.title}</h3>
+                    <p>{st.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal>
+              <span className="eyebrow" style={{ display: "block", margin: "48px 0 20px" }}>{c.includedEyebrow}</span>
+              <Included service={service} columns="1fr" />
+            </Reveal>
+          </div>
+          <Reveal className="svc-split__media">
+            <div className="media media--tall media--mono">
+              <img src={picture} alt={`${service.title} for medical practices`} loading="lazy" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <Questions faqs={d.faqs} title="Questions we hear." />
+      <More slug={service.slug} kind={kind} />
+      <Closing service={service} kind={kind} />
+    </>
+  );
+}
+
+
+const LAYOUTS = { 1: Timeline, 3: Stacked, 4: Grid, 5: Tabs, 6: Accordion, 7: BigNumbers, 8: SplitScreen };
+
 export default function ServiceLayout({ service, d, kind = "service" }) {
   const picture = images[d.image] || images.physicianLaptop;
-  const Layout = d.layout === 4 ? Grid : d.layout === 3 ? Stacked : Timeline;
+  const Layout = LAYOUTS[d.layout] || Timeline;
+  const classes = ["accent-scope", `photo--${d.photo || "gray"}`, `icon--${d.icon || "square"}`, `pat--${d.pattern || "none"}`].join(" ");
   return (
-    <div className="accent-scope" style={{ "--accent": d.accent }}>
+    <div className={classes} style={{ "--accent": d.accent }}>
       <Layout service={service} d={d} picture={picture} kind={kind} />
     </div>
   );
