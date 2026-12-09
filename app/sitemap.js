@@ -11,6 +11,7 @@ const pages = [
   { path: "/about", priority: 0.7 },
   { path: "/faq", priority: 0.7 },
   { path: "/contact", priority: 0.8 },
+  { path: "/cost-calculator", priority: 0.7 },
   { path: "/privacy", priority: 0.2 },
   ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8 })),
   { path: "/specialties", priority: 0.8 },
