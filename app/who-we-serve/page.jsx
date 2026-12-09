@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { audiences, images, specialties, videos } from "@/lib/data";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -75,6 +77,13 @@ export default function WhoWeServePage() {
                 </li>
               ))}
             </ul>
+          </Reveal>
+          <Reveal>
+            <p style={{ marginTop: 28 }}>
+              <Link href="/specialties" className="btn">
+                See billing by specialty <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </p>
           </Reveal>
         </div>
       </section>
