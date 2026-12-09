@@ -1,6 +1,7 @@
 import { siteUrl } from "@/lib/seo";
 import { services } from "@/lib/data";
 import { specialtyPages } from "@/lib/specialties";
+import { locationPages } from "@/lib/locations";
 
 const pages = [
   { path: "/", priority: 1.0 },
@@ -14,6 +15,8 @@ const pages = [
   ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8 })),
   { path: "/specialties", priority: 0.8 },
   ...specialtyPages.map((s) => ({ path: `/specialties/${s.slug}`, priority: 0.7 })),
+  { path: "/locations", priority: 0.8 },
+  ...locationPages.map((l) => ({ path: `/locations/${l.slug}`, priority: 0.7 })),
 ];
 
 export default function sitemap() {

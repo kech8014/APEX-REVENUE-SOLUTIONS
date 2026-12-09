@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { specialtyPages } from "@/lib/specialties";
+import { locationPages } from "@/lib/locations";
 import { images } from "@/lib/data";
 import PageHero from "./PageHero";
 import Reveal from "./Reveal";
@@ -12,7 +13,21 @@ import ServiceTiles from "./ServiceTiles";
 const num = (i) => String(i + 1).padStart(2, "0");
 
 const copyFor = (kind, service) =>
-  kind === "specialty"
+  kind === "location"
+    ? {
+        introEyebrow: "Local billing",
+        stepsEyebrow: "The local picture",
+        stepsTitle: "What shapes billing here.",
+        stepLabel: "Local",
+        cardsEyebrow: "The local picture",
+        cardsTitle: `What shapes medical billing in ${service.title}.`,
+        includedEyebrow: "Areas we serve",
+        includedTitle: `Practices we support across ${service.title}.`,
+        stackedEyebrow: "The local picture",
+        stackedIncluded: "Areas we serve.",
+        questionsTitle: "Common questions.",
+      }
+    : kind === "specialty"
     ? {
         introEyebrow: "Specialty-aware billing",
         stepsEyebrow: "What sets it apart",
@@ -71,35 +86,39 @@ function Questions({ faqs, title = "Common questions." }) {
 
 function More({ slug, kind }) {
   const spec = kind === "specialty";
+  const loc = kind === "location";
+  const extra = spec || loc;
   return (
     <>
       <section className="section" style={{ paddingBottom: 0 }}>
         <div className="container">
           <Reveal>
-            <span className="eyebrow">{spec ? "What we handle" : "More services"}</span>
+            <span className="eyebrow">{extra ? "What we handle" : "More services"}</span>
             <h2 className="h2" style={{ margin: "20px 0 0" }}>
-              {spec ? "The full revenue cycle, for your specialty." : "Part of a complete revenue cycle."}
+              {spec ? "The full revenue cycle, for your specialty." : loc ? "The full revenue cycle, wherever you practice." : "Part of a complete revenue cycle."}
             </h2>
           </Reveal>
         </div>
       </section>
-      <section className="service-tiles-wrap" style={{ marginTop: 0, paddingTop: 40, paddingBottom: spec ? 40 : 72 }}>
+      <section className="service-tiles-wrap" style={{ marginTop: 0, paddingTop: 40, paddingBottom: extra ? 40 : 72 }}>
         <div className="container">
-          <ServiceTiles pages exclude={spec ? [] : [slug]} />
+          <ServiceTiles pages exclude={extra ? [] : [slug]} />
         </div>
       </section>
-      {spec && (
+      {extra && (
         <section className="section section--gray">
           <div className="container">
             <Reveal>
-              <span className="eyebrow">Other specialties</span>
-              <h2 className="h2" style={{ margin: "20px 0 40px" }}>More specialties we support.</h2>
+              <span className="eyebrow">{loc ? "Other locations" : "Other specialties"}</span>
+              <h2 className="h2" style={{ margin: "20px 0 40px" }}>
+                {loc ? "More places we support." : "More specialties we support."}
+              </h2>
             </Reveal>
             <Reveal>
               <ul className="tags tags--links">
-                {specialtyPages.filter((o) => o.slug !== slug).map((o, i) => (
+                {(loc ? locationPages : specialtyPages).filter((o) => o.slug !== slug).map((o, i) => (
                   <li key={o.slug}>
-                    <Link href={`/specialties/${o.slug}`}>
+                    <Link href={`/${loc ? "locations" : "specialties"}/${o.slug}`}>
                       {o.name}
                       <span>{String(i + 1).padStart(2, "0")}</span>
                     </Link>
@@ -118,7 +137,7 @@ function Closing({ service, kind }) {
   return (
     <CTA
       showServicesLink={false}
-      title={kind === "specialty" ? `Talk to us about ${service.title.toLowerCase()} billing.` : `Talk to us about ${service.title.toLowerCase()}.`}
+      title={kind === "location" ? `Talk to us about billing in ${service.title}.` : kind === "specialty" ? `Talk to us about ${service.title.toLowerCase()} billing.` : `Talk to us about ${service.title.toLowerCase()}.`}
       text="Start with a consultation. We’ll review how your revenue cycle runs today and recommend where support will make the biggest difference."
     />
   );
@@ -127,7 +146,7 @@ function Closing({ service, kind }) {
 function Hero({ service, d, picture, kind }) {
   return (
     <PageHero
-      eyebrow={kind === "specialty" ? "Specialties" : "Services"}
+      eyebrow={kind === "location" ? "Locations" : kind === "specialty" ? "Specialties" : "Services"}
       title={service.title}
       lead={service.short}
       image={picture}
