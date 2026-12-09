@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { specialtyPages } from "@/lib/specialties";
+import { specialtyDetails } from "@/lib/specialtyDetails";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
 
@@ -17,9 +18,7 @@ export default function SpecialtyTiles({ exclude = [] }) {
             <span className="index">{String(i + 1).padStart(2, "0")}</span>
           </span>
           <strong>{s.name}</strong>
-          <span className="service-tile__text">
-            {s.types.length} practice types, including {s.types[0]}.
-          </span>
+<span className="service-tile__text">{specialtyDetails[s.slug].lead}</span>
           <span className="service-tile__go" aria-hidden="true">
             <ArrowUpRight size={16} />
           </span>

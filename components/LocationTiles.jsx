@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { locationPages } from "@/lib/locations";
+import { locationDetails } from "@/lib/locationDetails";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
 
@@ -16,7 +17,7 @@ export default function LocationTiles() {
             <span className="index">{String(i + 1).padStart(2, "0")}</span>
           </span>
           <strong>{l.name}</strong>
-          <span className="service-tile__text">Including {l.areas.slice(0, 3).join(", ")}.</span>
+          <span className="service-tile__text">{locationDetails[l.slug].lead}</span>
           <span className="service-tile__go" aria-hidden="true">
             <ArrowUpRight size={16} />
           </span>
