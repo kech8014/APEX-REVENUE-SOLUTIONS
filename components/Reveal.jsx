@@ -12,18 +12,21 @@ export default function Reveal({ as: Tag = "div", delay = 0, className = "", sty
       el.classList.add("is-visible");
       return;
     }
+    // A fully clipped element (the wipe-in pictures) can never count as
+    // visible to the observer, so watch its parent and reveal the element.
+    const watched = el.classList.contains("media--wipe") && el.parentElement ? el.parentElement : el;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
+            el.classList.add("is-visible");
+            io.disconnect();
           }
         });
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
-    io.observe(el);
+    io.observe(watched);
     return () => io.disconnect();
   }, []);
 

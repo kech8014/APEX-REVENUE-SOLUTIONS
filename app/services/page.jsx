@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { images, services } from "@/lib/data";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -45,8 +45,10 @@ export default function ServicesPage() {
               <Reveal delay={0.06}>
                 <h2>{s.title}</h2>
                 <p className="lead">{s.body}</p>
-                <p style={{ marginTop: 16 }}>
-                  <Link href={`/services/${s.slug}`}>Learn more about {s.title.toLowerCase()} →</Link>
+                <p style={{ marginTop: 28 }}>
+                  <Link href={`/services/${s.slug}`} className="btn">
+                    Learn more about {s.title.toLowerCase()} <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
                 </p>
               </Reveal>
               <Reveal delay={0.12}>
