@@ -5,11 +5,14 @@ import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
 import ConsultForm from "@/components/ConsultForm";
 import FaqList from "@/components/FaqList";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Schedule a Consultation",
-  description: "Request a consultation with APEX REVENUE SOLUTIONS to discuss your practice’s revenue cycle.",
-};
+  description:
+    "Request a consultation with APEX REVENUE SOLUTIONS to discuss your practice’s medical billing, denials and A/R.",
+  path: "/contact",
+});
 
 const nextSteps = [
   {

@@ -5,12 +5,14 @@ import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icon";
 import CTA from "@/components/CTA";
 import ServiceTiles from "@/components/ServiceTiles";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Services",
+export const metadata = pageMeta({
+  title: "Medical Billing & Denial Management Services",
   description:
-    "Medical billing, insurance claims management, eligibility verification, denial management, A/R follow-up, payment reconciliation and revenue cycle reporting.",
-};
+    "Medical billing, insurance claims management, eligibility verification, denial management, A/R follow-up, payment reconciliation and revenue cycle reporting for practices in New York and nationwide.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

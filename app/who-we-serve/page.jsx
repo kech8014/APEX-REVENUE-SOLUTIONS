@@ -4,11 +4,14 @@ import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
 import VideoCard from "@/components/VideoCard";
 import CTA from "@/components/CTA";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Who We Serve",
-  description: "Revenue cycle support for independent physicians, medical practices and healthcare organizations.",
-};
+  description:
+    "Medical billing and revenue cycle support for independent physicians, medical practices and healthcare organizations.",
+  path: "/who-we-serve",
+});
 
 const challenges = [
   { title: "Rising denials", text: "Payer rules change constantly, and denials that aren’t worked become lost revenue." },

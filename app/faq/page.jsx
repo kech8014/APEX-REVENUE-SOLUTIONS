@@ -3,11 +3,14 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import FaqList from "@/components/FaqList";
 import CTA from "@/components/CTA";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Frequently Asked Questions",
-  description: "Answers to common questions about working with APEX REVENUE SOLUTIONS.",
-};
+export const metadata = pageMeta({
+  title: "Medical Billing FAQ",
+  description:
+    "Answers to common questions about medical billing, denial management and working with APEX REVENUE SOLUTIONS.",
+  path: "/faq",
+});
 
 export default function FaqPage() {
   const jsonLd = {

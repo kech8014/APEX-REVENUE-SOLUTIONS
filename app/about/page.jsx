@@ -3,11 +3,14 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
 import CTA from "@/components/CTA";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "About Us",
-  description: "APEX REVENUE SOLUTIONS — a transparent revenue cycle partner for physicians and medical practices.",
-};
+  description:
+    "APEX REVENUE SOLUTIONS — a transparent medical billing and revenue cycle partner for physicians and medical practices in New York and across the US.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

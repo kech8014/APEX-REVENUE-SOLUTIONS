@@ -1,10 +1,13 @@
 import PageHero from "@/components/PageHero";
 import { contact } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Privacy Policy",
-  description: "How APEX REVENUE SOLUTIONS handles information submitted through this website.",
-};
+  description:
+    "How APEX REVENUE SOLUTIONS handles information submitted through this website.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

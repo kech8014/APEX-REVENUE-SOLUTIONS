@@ -30,6 +30,22 @@ const stripItems = [
   "Revenue Cycle Reporting",
 ];
 
+export const metadata = {
+  title: { absolute: "Medical Billing Company in New York | APEX REVENUE SOLUTIONS" },
+  description:
+    "APEX REVENUE SOLUTIONS is a New York medical billing company: claims submission, denial management and A/R recovery for physicians and independent practices.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Medical Billing Company in New York | APEX REVENUE SOLUTIONS",
+    description:
+      "Claims submission, denial management and A/R recovery for physicians and independent practices.",
+    url: "/",
+    siteName: "APEX REVENUE SOLUTIONS",
+    type: "website",
+    images: ["/brand/apex-logo-full.png"],
+  },
+};
+
 export default function Home() {
   return (
     <>

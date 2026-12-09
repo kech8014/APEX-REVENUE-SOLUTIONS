@@ -4,11 +4,14 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
 import CTA from "@/components/CTA";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Our Process",
-  description: "How APEX REVENUE SOLUTIONS onboards and manages your revenue cycle, step by step.",
-};
+export const metadata = pageMeta({
+  title: "Our Medical Billing Process",
+  description:
+    "How APEX REVENUE SOLUTIONS onboards and manages your medical billing and revenue cycle, step by step.",
+  path: "/process",
+});
 
 export default function ProcessPage() {
   return (
