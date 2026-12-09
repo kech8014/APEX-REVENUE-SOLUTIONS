@@ -70,13 +70,12 @@ function Included({ service, columns = "repeat(auto-fit, minmax(300px, 1fr))" })
   );
 }
 
-function Questions({ faqs, title = "Common questions." }) {
+function Questions({ faqs }) {
   return (
     <section className="section">
       <div className="container" style={{ maxWidth: 1040 }}>
         <Reveal>
-          <span className="eyebrow">Questions</span>
-          <h2 className="h2" style={{ margin: "20px 0 40px" }}>{title}</h2>
+          <h2 className="h2" style={{ margin: "0 0 40px" }}>FAQ</h2>
         </Reveal>
         <Reveal>
           <FaqList items={faqs} />
@@ -270,7 +269,7 @@ function Grid({ service, d, picture, kind }) {
           <Reveal><Included service={service} /></Reveal>
         </div>
       </section>
-      <Questions faqs={d.faqs} title="Questions we hear." />
+      <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
     </>
@@ -320,7 +319,7 @@ function Stacked({ service, d, picture, kind }) {
           <Reveal><Included service={service} columns="repeat(auto-fit, minmax(260px, 1fr))" /></Reveal>
         </div>
       </section>
-      <Questions faqs={d.faqs} title="Before you ask." />
+      <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
     </>
@@ -364,7 +363,7 @@ function Tabs({ service, d, picture, kind }) {
           <Reveal><Included service={service} columns="repeat(auto-fit, minmax(260px, 1fr))" /></Reveal>
         </div>
       </section>
-      <Questions faqs={d.faqs} title="Questions we hear." />
+      <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
     </>
@@ -406,7 +405,7 @@ function Accordion({ service, d, picture, kind }) {
           <Reveal><Included service={service} /></Reveal>
         </div>
       </section>
-      <Questions faqs={d.faqs} title="Before you ask." />
+      <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
     </>
@@ -452,7 +451,7 @@ function BigNumbers({ service, d, picture, kind }) {
           <Reveal><Included service={service} columns="repeat(auto-fit, minmax(280px, 1fr))" /></Reveal>
         </div>
       </section>
-      <Questions faqs={d.faqs} title="Common questions." />
+      <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
     </>
@@ -497,7 +496,7 @@ function SplitScreen({ service, d, picture, kind }) {
           </Reveal>
         </div>
       </section>
-      <Questions faqs={d.faqs} title="Questions we hear." />
+      <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
     </>
