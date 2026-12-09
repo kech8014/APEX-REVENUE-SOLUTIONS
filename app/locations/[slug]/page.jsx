@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { locationPages } from "@/lib/locations";
 import { locationDetails } from "@/lib/locationDetails";
-import { pageMeta, siteUrl, siteName } from "@/lib/seo";
+import { pageMeta, siteUrl, siteName, fitDescription } from "@/lib/seo";
 import ServiceLayout from "@/components/ServiceLayouts";
 
 export const dynamicParams = false;
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   if (!l || !d) return {};
   return pageMeta({
     title: `Medical Billing Services in ${l.name}`,
-    description: `${d.lead} ${siteName} is a New York-based medical billing company.`,
+    description: fitDescription(d.lead, `${siteName} is a New York-based medical billing company.`),
     path: `/locations/${l.slug}`,
   });
 }

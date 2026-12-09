@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { services } from "@/lib/data";
 import { serviceDetails } from "@/lib/serviceDetails";
 import ServiceLayout from "@/components/ServiceLayouts";
-import { pageMeta, siteUrl, siteName } from "@/lib/seo";
+import { pageMeta, siteUrl, siteName, fitDescription } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   if (!s) return {};
   return pageMeta({
     title: `${s.title} for Medical Practices`,
-    description: `${s.short} ${siteName} serves physicians and independent practices from New York across the US.`,
+    description: fitDescription(s.short, `${siteName} serves physicians and independent practices from New York across the US.`),
     path: `/services/${s.slug}`,
   });
 }

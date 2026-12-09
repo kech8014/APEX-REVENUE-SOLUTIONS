@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { specialtyPages } from "@/lib/specialties";
 import { specialtyDetails } from "@/lib/specialtyDetails";
-import { pageMeta, siteUrl, siteName } from "@/lib/seo";
+import { pageMeta, siteUrl, siteName, fitDescription } from "@/lib/seo";
 import ServiceLayout from "@/components/ServiceLayouts";
 
 export const dynamicParams = false;
@@ -18,8 +18,8 @@ export async function generateMetadata({ params }) {
   const d = specialtyDetails[slug];
   if (!s || !d) return {};
   return pageMeta({
-    title: `Medical Billing for ${s.name} Practices`,
-    description: `${d.lead} ${siteName} supports ${s.name.toLowerCase()} practices from New York across the US.`,
+    title: `Medical Billing for ${s.name} Practices`.length > 54 ? `${s.name} Medical Billing` : `Medical Billing for ${s.name} Practices`,
+    description: fitDescription(d.lead, `${siteName} supports ${s.name.toLowerCase()} practices from New York across the US.`),
     path: `/specialties/${s.slug}`,
   });
 }

@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Medical Billing & Denial Management Services",
   description:
-    "Medical billing, insurance claims management, eligibility verification, denial management, A/R follow-up, payment reconciliation and revenue cycle reporting for practices in New York and nationwide.",
+    "Medical billing, claims, eligibility checks, denial management, A/R follow-up, payment reconciliation and reporting for practices in New York and nationwide.",
   path: "/services",
 });
 

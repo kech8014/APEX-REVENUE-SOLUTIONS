@@ -15,7 +15,7 @@ export const metadata = {
   metadataBase: new URL("https://apexrevsolutions.com"),
   title: {
     default: "APEX REVENUE SOLUTIONS | Healthcare Revenue Cycle Management",
-    template: "%s | APEX REVENUE SOLUTIONS",
+    template: "%s | APEX",
   },
   description:
     "Revenue cycle management and medical billing services for physicians, independent medical practices and healthcare organizations.",
