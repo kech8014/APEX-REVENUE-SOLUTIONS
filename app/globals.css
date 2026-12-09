@@ -4353,6 +4353,63 @@ html[data-scroll-dir="down"] .header {
 .service-tile.reveal.is-visible:hover {
   transform: translateY(-6px);
 }
+/* Specialties: 7 across on wide screens, breaking out of the 1280px container.
+   There the last tiles wait behind a "…" tile so the grid is two full rows. */
+.service-tile--more {
+  display: none;
+}
+@media (min-width: 1400px) {
+  .service-tiles--specialties {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: min(1560px, calc(100vw - 48px));
+    margin-left: 50%;
+    translate: -50% 0;
+  }
+  .service-tiles--specialties > :last-child {
+    grid-column: auto;
+  }
+  .service-tiles--specialties.is-collapsed .service-tile--extra {
+    display: none;
+  }
+  .service-tiles--specialties .service-tile--more {
+    display: flex;
+  }
+}
+.service-tile--more {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-style: dashed;
+  background: var(--white);
+}
+.service-tile__more-dots {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  transition: background 0.4s, transform 0.5s var(--ease);
+}
+.service-tile--more:hover .service-tile__more-dots,
+.service-tile--more:focus-visible .service-tile__more-dots {
+  background: var(--teal);
+  transform: scale(1.08);
+}
+.service-tile--more strong {
+  margin-top: 4px;
+}
+.service-tile--more .service-tile__text {
+  -webkit-line-clamp: 2;
+}
+.service-tile--more:hover,
+.service-tile--more:focus-visible {
+  transform: translateY(-6px);
+}
 /* Last row of 3 stretches the final tile so the grid ends cleanly */
 .service-tiles > :last-child {
   grid-column: span 2;
