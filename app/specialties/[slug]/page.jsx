@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Check } from "lucide-react";
 import { images, services } from "@/lib/data";
 import { specialtyPages } from "@/lib/specialties";
 import { pageMeta, siteUrl, siteName } from "@/lib/seo";
@@ -95,11 +96,14 @@ export default async function SpecialtyPage({ params }) {
             <h2 className="h2" style={{ margin: "20px 0 40px" }}>Where we can help.</h2>
           </Reveal>
           <Reveal>
-            <ul className="tags">
-              {s.types.map((t, i) => (
+            <ul
+              className="check-list"
+              style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", columnGap: 56, marginTop: 0 }}
+            >
+              {s.types.map((t) => (
                 <li key={t}>
+                  <Check size={18} aria-hidden="true" />
                   {t}
-                  <span>{String(i + 1).padStart(2, "0")}</span>
                 </li>
               ))}
             </ul>
