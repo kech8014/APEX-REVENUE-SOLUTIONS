@@ -4897,3 +4897,15 @@ html[data-scroll-dir="down"] .header {
   outline: 2px solid var(--teal-deep);
   outline-offset: -2px;
 }
+
+/* Plain-text address: not a link, so no hover lift or link colors */
+.reach-card--static:hover {
+  border-color: var(--line);
+  transform: none;
+}
+.mobile-nav__foot .mobile-nav__static {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--slate);
+}

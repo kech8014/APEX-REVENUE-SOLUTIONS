@@ -105,9 +105,9 @@ export default function Header() {
           <a href={`mailto:${contact.email}`} tabIndex={open ? 0 : -1}>
             <Mail size={16} aria-hidden="true" /> {contact.email}
           </a>
-          <a href={contact.mapHref} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+          <span className="mobile-nav__static">
             <MapPin size={16} aria-hidden="true" /> {contact.address}
-          </a>
+          </span>
         </div>
       </nav>
     </>

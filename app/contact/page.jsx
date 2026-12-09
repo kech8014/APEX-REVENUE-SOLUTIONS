@@ -63,9 +63,7 @@ export default function ContactPage() {
                 </li>
                 <li>
                   <MapPin size={18} aria-hidden="true" />
-                  <a href={contact.mapHref} target="_blank" rel="noopener noreferrer">
-                    {contact.address}
-                  </a>
+                  <span>{contact.address}</span>
                 </li>
                 <li>
                   <Clock size={18} aria-hidden="true" />
@@ -157,14 +155,7 @@ export default function ContactPage() {
                 <span>Email us</span>
                 <strong>{contact.email}</strong>
               </Reveal>
-              <Reveal
-                as="a"
-                href={contact.mapHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="reach-card spotlight"
-                delay={0.12}
-              >
+              <Reveal className="reach-card reach-card--static" delay={0.12}>
                 <MapPin size={22} aria-hidden="true" />
                 <span>Visit our office</span>
                 <strong>{contact.address}</strong>

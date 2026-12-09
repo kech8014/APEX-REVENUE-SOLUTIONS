@@ -56,11 +56,7 @@ export default function Footer() {
             <li>
               <a href={contact.phoneHref}>{contact.phone}</a>
             </li>
-            <li>
-              <a href={contact.mapHref} target="_blank" rel="noopener noreferrer">
-                {contact.address}
-              </a>
-            </li>
+            <li>{contact.address}</li>
             <li>{contact.hours}</li>
           </ul>
         </div>
