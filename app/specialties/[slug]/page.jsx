@@ -130,11 +130,13 @@ export default async function SpecialtyPage({ params }) {
             <h2 className="h2" style={{ margin: "20px 0 40px" }}>More specialties we support.</h2>
           </Reveal>
           <Reveal>
-            <ul className="tags">
+            <ul className="tags tags--links">
               {others.map((o, i) => (
                 <li key={o.slug}>
-                  <Link href={`/specialties/${o.slug}`}>{o.name}</Link>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <Link href={`/specialties/${o.slug}`}>
+                    {o.name}
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
