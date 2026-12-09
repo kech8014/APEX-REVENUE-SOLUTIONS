@@ -200,30 +200,36 @@ function Timeline({ service, d, picture, kind }) {
   );
 }
 
-// Layout 2: a dark statement band, step cards, then photo-right with included items.
-function Cards({ service, d, picture, kind }) {
+// Layout 4: photo-right introduction, then a grid of numbered cards. No dark band.
+function Grid({ service, d, picture, kind }) {
   const c = copyFor(kind, service);
   return (
     <>
       <Hero service={service} d={d} picture={picture} kind={kind} />
-      <section className="section section--navy">
-        <div className="container" style={{ maxWidth: 980 }}>
-          <Reveal>
-            <span className="eyebrow">Why it matters</span>
-            <p className="svc-statement">{d.insight}</p>
+      <section className="section">
+        <div className="container split">
+          <Reveal delay={0.1}>
+            <IntroIcon service={service} />
+            <span className="eyebrow" style={{ display: "block" }}>{c.introEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}</h2>
+            <p className="lead">{d.intro}</p>
+            <p style={{ marginTop: 20 }}>{service.body}</p>
+          </Reveal>
+          <Reveal className="media media--wide media--mono media--wipe">
+            <img src={picture} alt={`${service.title} for medical practices`} loading="lazy" />
           </Reveal>
         </div>
       </section>
-      <section className="section">
+      <section className="section section--gray">
         <div className="container">
           <Reveal>
             <span className="eyebrow">{c.cardsEyebrow}</span>
             <h2 className="h2" style={{ margin: "20px 0 40px" }}>{c.cardsTitle}</h2>
           </Reveal>
-          <div className="pillars">
+          <div className="svc-grid">
             {d.steps.map((s, i) => (
-              <Reveal className="pillar spotlight" key={s.title} delay={i * 0.08}>
-                <span className="pillar__label">{num(i)} — {c.stepLabel}</span>
+              <Reveal className="svc-card" key={s.title} delay={i * 0.06}>
+                <span className="svc-card__num">{num(i)}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
@@ -231,18 +237,13 @@ function Cards({ service, d, picture, kind }) {
           </div>
         </div>
       </section>
-      <section className="section section--gray">
-        <div className="container split">
-          <Reveal delay={0.1}>
-            <IntroIcon service={service} />
-            <span className="eyebrow" style={{ display: "block" }}>{c.includedEyebrow}</span>
-            <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}.</h2>
-            <p className="lead" style={{ marginBottom: 28 }}>{d.intro}</p>
-            <Included service={service} columns="1fr" />
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <span className="eyebrow">{c.includedEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 36px" }}>{c.includedTitle}</h2>
           </Reveal>
-          <Reveal className="media media--wide media--mono media--wipe">
-            <img src={picture} alt={`${service.title} for medical practices`} loading="lazy" />
-          </Reveal>
+          <Reveal><Included service={service} /></Reveal>
         </div>
       </section>
       <Questions faqs={d.faqs} title="Questions we hear." />
@@ -305,7 +306,7 @@ function Stacked({ service, d, picture, kind }) {
 
 export default function ServiceLayout({ service, d, kind = "service" }) {
   const picture = images[d.image] || images.physicianLaptop;
-  const Layout = d.layout === 2 ? Cards : d.layout === 3 ? Stacked : Timeline;
+  const Layout = d.layout === 4 ? Grid : d.layout === 3 ? Stacked : Timeline;
   return (
     <div className="accent-scope" style={{ "--accent": d.accent }}>
       <Layout service={service} d={d} picture={picture} kind={kind} />
