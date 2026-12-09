@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { audiences, images, specialties, videos } from "@/lib/data";
+import { audiences, images, videos } from "@/lib/data";
+import { specialtyPages } from "@/lib/specialties";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/SectionHead";
@@ -65,15 +66,17 @@ export default function WhoWeServePage() {
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="Specialties" title="Specialty-aware billing.">
-            Each specialty has its own coding patterns, payer rules and documentation requirements. Below are examples
-            of the practice types we are prepared to support — ask us about yours.
+            Each specialty has its own coding patterns, payer rules and documentation requirements. Choose yours to see
+            the practice types we are prepared to support — and ask us about any we haven’t listed.
           </SectionHead>
           <Reveal>
-            <ul className="tags">
-              {specialties.map((s, i) => (
-                <li key={s}>
-                  {s}
-                  <span>{String(i + 1).padStart(2, "0")}</span>
+            <ul className="tags tags--links">
+              {specialtyPages.map((s, i) => (
+                <li key={s.slug}>
+                  <Link href={`/specialties/${s.slug}`}>
+                    {s.name}
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
