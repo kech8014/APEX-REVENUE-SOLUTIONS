@@ -76,7 +76,7 @@ export default async function ServicePage({ params }) {
             <img src={picture} alt={`${s.title} for medical practices`} loading="lazy" />
           </Reveal>
           <Reveal delay={0.1}>
-            <span className="service-block__icon" style={{ display: "inline-flex", marginBottom: 20 }}>
+            <span className="service-block__icon" style={{ marginBottom: 20 }}>
               <Icon name={s.icon} size={26} />
             </span>
             <span className="eyebrow" style={{ display: "block" }}>How we handle it</span>
