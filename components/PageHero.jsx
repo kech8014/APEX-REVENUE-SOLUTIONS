@@ -2,9 +2,9 @@ import Link from "next/link";
 import Reveal from "./Reveal";
 import SplitText from "./SplitText";
 
-export default function PageHero({ eyebrow, title, lead, image, crumb }) {
+export default function PageHero({ eyebrow, title, lead, image, crumb, variant }) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero${variant ? ` page-hero--${variant}` : ""}`}>
       {image && (
         <div className="page-hero__media">
           <img src={image} alt="" fetchPriority="high" data-parallax="0.12" />
