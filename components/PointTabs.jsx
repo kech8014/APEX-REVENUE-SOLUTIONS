@@ -34,20 +34,24 @@ export default function PointTabs({ items }) {
           </button>
         ))}
       </div>
-      {items.map((it, i) => (
-        <div
-          key={it.title}
-          role="tabpanel"
-          id={`panel-${i}`}
-          aria-labelledby={`tab-${i}`}
-          hidden={active !== i}
-          className="svc-tabs__panel"
-        >
-          <span className="svc-tabs__big">{String(i + 1).padStart(2, "0")}</span>
-          <h3>{it.title}</h3>
-          <p>{it.text}</p>
-        </div>
-      ))}
+      {/* Panels share one cell, so the box keeps the size of the longest one */}
+      <div className="svc-tabs__panels">
+        {items.map((it, i) => (
+          <div
+            key={it.title}
+            role="tabpanel"
+            id={`panel-${i}`}
+            aria-labelledby={`tab-${i}`}
+            aria-hidden={active !== i}
+            inert={active !== i}
+            className={`svc-tabs__panel${active === i ? " is-active" : ""}`}
+          >
+            <span className="svc-tabs__big">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
