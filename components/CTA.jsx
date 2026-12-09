@@ -7,6 +7,7 @@ import Reveal from "./Reveal";
 export default function CTA({
   title = "Let’s take a clear look at your revenue cycle.",
   text = "Schedule a no-obligation consultation. We’ll learn how your practice works today and outline where focused support could help.",
+  showServicesLink = true,
 }) {
   return (
     <section className="cta">
@@ -24,9 +25,11 @@ export default function CTA({
             <Link href="/contact" className="btn">
               Schedule a Consultation <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link href="/services" className="btn btn--ghost-light">
-              Explore Our Services
-            </Link>
+            {showServicesLink && (
+              <Link href="/services" className="btn btn--ghost-light">
+                Explore Our Services
+              </Link>
+            )}
           </div>
         </Reveal>
       </div>

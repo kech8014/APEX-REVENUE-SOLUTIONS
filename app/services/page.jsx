@@ -84,7 +84,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CTA title="Not sure which services you need?" text="Start with a consultation. We’ll review how your revenue cycle runs today and recommend where support will make the biggest difference." />
+      <CTA showServicesLink={false} title="Not sure which services you need?" text="Start with a consultation. We’ll review how your revenue cycle runs today and recommend where support will make the biggest difference." />
     </>
   );
 }
