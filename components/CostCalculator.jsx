@@ -78,18 +78,13 @@ export default function CostCalculator() {
   const scale = Math.max(inHouse, outHigh, 1) * 1.08;
   const w = (n) => `${(n / scale) * 100}%`;
 
-  let headline;
-  let sub;
-  if (!annual || !inHouse) {
-    headline = "—";
-    sub = "Enter your figures to see an estimate.";
-  } else if (saveHigh <= 0) {
-    headline = "Already efficient";
-    sub = "Your in-house cost is below typical outsourced rates. A billing review may still find revenue being missed.";
-  } else {
-    headline = saveLow > 0 ? `${money(saveLow)} – ${money(saveHigh)}` : `Up to ${money(saveHigh)}`;
-    sub = saveLow > 0 ? "Potential savings per year at a typical outsourced rate." : "Potential savings per year, depending on the rate you are quoted.";
-  }
+  // The savings box only appears when outsourcing could cost less.
+  const showSavings = annual > 0 && inHouse > 0 && saveHigh > 0;
+  const headline = saveLow > 0 ? `${money(saveLow)} – ${money(saveHigh)}` : `Up to ${money(saveHigh)}`;
+  const sub =
+    saveLow > 0
+      ? "Potential savings per year at a typical outsourced rate."
+      : "Potential savings per year, depending on the rate you are quoted.";
 
   return (
     <div className="calc">
@@ -148,10 +143,12 @@ export default function CostCalculator() {
           </div>
         </div>
 
-        <div className="calc__savings">
-          <span className="calc__savings-value">{headline}</span>
-          <span className="calc__savings-sub">{sub}</span>
-        </div>
+        {showSavings && (
+          <div className="calc__savings">
+            <span className="calc__savings-value">{headline}</span>
+            <span className="calc__savings-sub">{sub}</span>
+          </div>
+        )}
 
         <div className="calc__bars">
           <div className="calc-bar">
