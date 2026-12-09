@@ -55,6 +55,10 @@ export default function RootLayout({ children }) {
                 addressCountry: "US",
               },
               areaServed: "US",
+              sameAs: [
+                "https://www.linkedin.com/company/apexrevsolutions",
+                "https://www.facebook.com/profile.php?id=61597127918940",
+              ],
               description:
                 "Medical billing, claims submission, denial management and A/R recovery for physicians and independent practices.",
               image: "https://apexrevsolutions.com/brand/apex-logo-full.png",
