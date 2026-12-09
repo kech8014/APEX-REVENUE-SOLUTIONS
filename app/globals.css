@@ -412,7 +412,7 @@ p {
   margin-top: 32px;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .header__nav,
   .header__cta {
     display: none;
@@ -5759,4 +5759,61 @@ html[data-scroll-dir="down"] .header {
 }
 .calc-field__amount span:last-child:not(:first-child) {
   margin-left: 3px;
+}
+
+/* Locations: five tiles in one row, the last one for practices elsewhere */
+.service-tiles--locations > * {
+  flex-basis: calc((100% - 4 * 14px) / 5);
+}
+@media (min-width: 1480px) {
+  .service-tiles--locations > * {
+    flex-basis: calc((100% - 4 * 12px) / 5);
+  }
+}
+@media (max-width: 1080px) {
+  .service-tiles--locations > * {
+    flex-basis: calc((100% - 14px) / 2);
+  }
+  .service-tiles--locations > .service-tile--else {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .service-tiles--locations > * {
+    flex-basis: calc((100% - 10px) / 2);
+  }
+}
+.service-tile--else {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: var(--white);
+}
+.service-tile--else strong {
+  color: var(--white);
+}
+.service-tile--else .service-tile__text {
+  color: rgba(255, 255, 255, 0.8);
+}
+.service-tile--else .service-tile__icon {
+  background: var(--white);
+  color: var(--teal-deep);
+}
+.service-tile--else .index {
+  color: rgba(255, 255, 255, 0.7);
+}
+.service-tile--else .service-tile__go {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--white);
+}
+.service-tile--else:hover .service-tile__go {
+  color: var(--navy);
+}
+
+/* Header: nine menu links on one line, logo kept at full size */
+.header__logo {
+  flex: none;
+}
+.header__nav a {
+  padding: 10px 11px;
+  white-space: nowrap;
 }
