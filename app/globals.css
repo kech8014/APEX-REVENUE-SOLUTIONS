@@ -1669,6 +1669,26 @@ p {
 .prose p + p {
   margin-top: 14px;
 }
+.prose ul {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+.prose li + li {
+  margin-top: 8px;
+}
+.prose ul + p {
+  margin-top: 14px;
+}
+.prose strong {
+  color: var(--navy);
+}
+.prose__meta {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--muted) !important;
+  margin-bottom: 20px;
+}
 .notice {
   display: inline-flex;
   gap: 10px;
