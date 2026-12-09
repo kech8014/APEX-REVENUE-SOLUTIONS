@@ -40,12 +40,6 @@ export default function PrivacyPage() {
               our website and email, or when required by law.
             </p>
 
-            <h2>Email communications</h2>
-            <p>
-              We may email medical practices about our services using business contact details they publish. To stop
-              receiving our emails, reply “unsubscribe” or write to {mail}. We honor requests within 10 business days.
-            </p>
-
             <h2>Protected health information</h2>
             <p>
               Please do not send patient information through this website. Health information we handle for clients is
