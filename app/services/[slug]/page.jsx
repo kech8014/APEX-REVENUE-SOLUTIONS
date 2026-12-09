@@ -1,12 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
 import { images, services } from "@/lib/data";
 import { pageMeta, siteUrl, siteName } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icon";
 import CTA from "@/components/CTA";
+import ServiceTiles from "@/components/ServiceTiles";
 
 export const dynamicParams = false;
 
@@ -34,7 +33,16 @@ export default async function ServicePage({ params }) {
   const s = find(slug);
   if (!s) notFound();
 
-  const others = services.filter((o) => o.slug !== s.slug);
+  const picture = {
+    "medical-billing": images.paperwork,
+    "claims-management": images.laptopCharts,
+    "eligibility-verification": images.clinic,
+    "denial-management": images.analytics,
+    "ar-follow-up": images.office,
+    "payment-reconciliation": images.teamTable,
+    "revenue-cycle-reporting": images.teamMeeting,
+  }[s.slug] || images.physicianLaptop;
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -60,57 +68,57 @@ export default async function ServicePage({ params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHero
-        eyebrow="Services"
-        title={s.title}
-        lead={s.short}
-        image={images.physicianLaptop}
-        crumb={s.title}
-      />
+      <PageHero eyebrow="Services" title={s.title} lead={s.short} image={picture} crumb={s.title} />
 
       <section className="section">
-        <div className="container">
-          <article className="service-block">
-            <Reveal className="service-block__meta">
-              <span className="service-block__icon">
-                <Icon name={s.icon} size={26} />
-              </span>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <h2>{s.title}</h2>
-              <p className="lead">{s.body}</p>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <span className="eyebrow">What’s included</span>
-              <ul className="check-list" style={{ marginTop: 20 }}>
-                {s.points.map((p) => (
-                  <li key={p}>
-                    <Check size={18} aria-hidden="true" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </article>
+        <div className="container split">
+          <Reveal className="media media--wide media--mono media--wipe">
+            <img src={picture} alt={`${s.title} for medical practices`} loading="lazy" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <span className="service-block__icon" style={{ display: "inline-flex", marginBottom: 20 }}>
+              <Icon name={s.icon} size={26} />
+            </span>
+            <span className="eyebrow" style={{ display: "block" }}>How we handle it</span>
+            <h2 className="h2" style={{ margin: "20px 0 24px" }}>{s.title}</h2>
+            <p className="lead">{s.body}</p>
+          </Reveal>
         </div>
       </section>
 
       <section className="section section--gray">
         <div className="container">
           <Reveal>
+            <span className="eyebrow">What’s included</span>
+            <h2 className="h2" style={{ margin: "20px 0 40px" }}>
+              Everything covered, nothing left in a queue.
+            </h2>
+          </Reveal>
+          <div className="pillars">
+            {s.points.map((p, i) => (
+              <Reveal className="pillar spotlight" key={p} delay={i * 0.08}>
+                <span className="pillar__label">{String(i + 1).padStart(2, "0")} — Included</span>
+                <h3>{p}</h3>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingBottom: 0 }}>
+        <div className="container">
+          <Reveal>
             <span className="eyebrow">More services</span>
-            <h2 className="h2" style={{ margin: "20px 0 24px" }}>
+            <h2 className="h2" style={{ margin: "20px 0 0" }}>
               Part of a complete revenue cycle.
             </h2>
           </Reveal>
-          <ul className="check-list">
-            {others.map((o) => (
-              <li key={o.slug}>
-                <ArrowRight size={18} aria-hidden="true" />
-                <Link href={`/services/${o.slug}`}>{o.title}</Link>
-              </li>
-            ))}
-          </ul>
+        </div>
+      </section>
+
+      <section className="service-tiles-wrap" style={{ marginTop: 0, paddingTop: 40, paddingBottom: 72 }}>
+        <div className="container">
+          <ServiceTiles pages exclude={[s.slug]} />
         </div>
       </section>
 

@@ -4,11 +4,11 @@ import Icon from "./Icon";
 import Reveal from "./Reveal";
 
 // Highlighted grid of the core services, each jumping to its detail block.
-export default function ServiceTiles({ base = "" }) {
+export default function ServiceTiles({ base = "", exclude = [], pages = false }) {
   return (
     <nav className="service-tiles" aria-label="Our services">
-      {services.map((s, i) => (
-        <Reveal as="a" key={s.slug} href={`${base}#${s.slug}`} className="service-tile" delay={i * 0.06}>
+      {services.filter((s) => !exclude.includes(s.slug)).map((s, i) => (
+        <Reveal as="a" key={s.slug} href={pages ? `/services/${s.slug}` : `${base}#${s.slug}`} className="service-tile" delay={i * 0.06}>
           <span className="service-tile__top">
             <span className="service-tile__icon">
               <Icon name={s.icon} size={22} />
