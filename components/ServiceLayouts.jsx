@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
+import { specialtyPages } from "@/lib/specialties";
 import { images } from "@/lib/data";
 import PageHero from "./PageHero";
 import Reveal from "./Reveal";
@@ -8,6 +10,35 @@ import FaqList from "./FaqList";
 import ServiceTiles from "./ServiceTiles";
 
 const num = (i) => String(i + 1).padStart(2, "0");
+
+const copyFor = (kind, service) =>
+  kind === "specialty"
+    ? {
+        introEyebrow: "Specialty-aware billing",
+        stepsEyebrow: "What sets it apart",
+        stepsTitle: "What makes it different.",
+        stepLabel: "Focus",
+        cardsEyebrow: "What sets it apart",
+        cardsTitle: `What makes ${service.title.toLowerCase()} billing different.`,
+        includedEyebrow: "Practice types",
+        includedTitle: "Where we can help.",
+        stackedEyebrow: "Why specialty matters",
+        stackedIncluded: "Where we can help.",
+        questionsTitle: "Common questions.",
+      }
+    : {
+        introEyebrow: "How we handle it",
+        stepsEyebrow: "Step by step",
+        stepsTitle: "How it works.",
+        stepLabel: "Step",
+        cardsEyebrow: "Our approach",
+        cardsTitle: `${service.title}, in four moves.`,
+        includedEyebrow: "What’s included",
+        includedTitle: "Everything covered, nothing left in a queue.",
+        stackedEyebrow: "The process",
+        stackedIncluded: `Included in ${service.title.toLowerCase()}.`,
+        questionsTitle: "Common questions.",
+      };
 
 function Included({ service, columns = "repeat(auto-fit, minmax(300px, 1fr))" }) {
   return (
@@ -38,40 +69,65 @@ function Questions({ faqs, title = "Common questions." }) {
   );
 }
 
-function More({ slug }) {
+function More({ slug, kind }) {
+  const spec = kind === "specialty";
   return (
     <>
       <section className="section" style={{ paddingBottom: 0 }}>
         <div className="container">
           <Reveal>
-            <span className="eyebrow">More services</span>
-            <h2 className="h2" style={{ margin: "20px 0 0" }}>Part of a complete revenue cycle.</h2>
+            <span className="eyebrow">{spec ? "What we handle" : "More services"}</span>
+            <h2 className="h2" style={{ margin: "20px 0 0" }}>
+              {spec ? "The full revenue cycle, for your specialty." : "Part of a complete revenue cycle."}
+            </h2>
           </Reveal>
         </div>
       </section>
-      <section className="service-tiles-wrap" style={{ marginTop: 0, paddingTop: 40, paddingBottom: 72 }}>
+      <section className="service-tiles-wrap" style={{ marginTop: 0, paddingTop: 40, paddingBottom: spec ? 40 : 72 }}>
         <div className="container">
-          <ServiceTiles pages exclude={[slug]} />
+          <ServiceTiles pages exclude={spec ? [] : [slug]} />
         </div>
       </section>
+      {spec && (
+        <section className="section section--gray">
+          <div className="container">
+            <Reveal>
+              <span className="eyebrow">Other specialties</span>
+              <h2 className="h2" style={{ margin: "20px 0 40px" }}>More specialties we support.</h2>
+            </Reveal>
+            <Reveal>
+              <ul className="tags tags--links">
+                {specialtyPages.filter((o) => o.slug !== slug).map((o, i) => (
+                  <li key={o.slug}>
+                    <Link href={`/specialties/${o.slug}`}>
+                      {o.name}
+                      <span>{String(i + 1).padStart(2, "0")}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
     </>
   );
 }
 
-function Closing({ service }) {
+function Closing({ service, kind }) {
   return (
     <CTA
       showServicesLink={false}
-      title={`Talk to us about ${service.title.toLowerCase()}.`}
+      title={kind === "specialty" ? `Talk to us about ${service.title.toLowerCase()} billing.` : `Talk to us about ${service.title.toLowerCase()}.`}
       text="Start with a consultation. We’ll review how your revenue cycle runs today and recommend where support will make the biggest difference."
     />
   );
 }
 
-function Hero({ service, d, picture }) {
+function Hero({ service, d, picture, kind }) {
   return (
     <PageHero
-      eyebrow="Services"
+      eyebrow={kind === "specialty" ? "Specialties" : "Services"}
       title={service.title}
       lead={service.short}
       image={picture}
@@ -90,10 +146,11 @@ function IntroIcon({ service }) {
 }
 
 // Layout 1: photo-left introduction, then a vertical timeline of steps.
-function Timeline({ service, d, picture }) {
+function Timeline({ service, d, picture, kind }) {
+  const c = copyFor(kind, service);
   return (
     <>
-      <Hero service={service} d={d} picture={picture} />
+      <Hero service={service} d={d} picture={picture} kind={kind} />
       <section className="section">
         <div className="container split">
           <Reveal className="media media--wide media--mono media--wipe">
@@ -101,7 +158,7 @@ function Timeline({ service, d, picture }) {
           </Reveal>
           <Reveal delay={0.1}>
             <IntroIcon service={service} />
-            <span className="eyebrow" style={{ display: "block" }}>How we handle it</span>
+            <span className="eyebrow" style={{ display: "block" }}>{c.introEyebrow}</span>
             <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}</h2>
             <p className="lead">{d.intro}</p>
             <p style={{ marginTop: 20 }}>{service.body}</p>
@@ -111,8 +168,8 @@ function Timeline({ service, d, picture }) {
       <section className="section section--gray">
         <div className="container" style={{ maxWidth: 960 }}>
           <Reveal>
-            <span className="eyebrow">Step by step</span>
-            <h2 className="h2" style={{ margin: "20px 0 48px" }}>How it works.</h2>
+            <span className="eyebrow">{c.stepsEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 48px" }}>{c.stepsTitle}</h2>
           </Reveal>
           <ol className="svc-timeline">
             {d.steps.map((s, i) => (
@@ -130,24 +187,25 @@ function Timeline({ service, d, picture }) {
       <section className="section">
         <div className="container">
           <Reveal>
-            <span className="eyebrow">What’s included</span>
-            <h2 className="h2" style={{ margin: "20px 0 36px" }}>Everything covered, nothing left in a queue.</h2>
+            <span className="eyebrow">{c.includedEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 36px" }}>{c.includedTitle}</h2>
           </Reveal>
           <Reveal><Included service={service} /></Reveal>
         </div>
       </section>
       <Questions faqs={d.faqs} />
-      <More slug={service.slug} />
-      <Closing service={service} />
+      <More slug={service.slug} kind={kind} />
+      <Closing service={service} kind={kind} />
     </>
   );
 }
 
 // Layout 2: a dark statement band, step cards, then photo-right with included items.
-function Cards({ service, d, picture }) {
+function Cards({ service, d, picture, kind }) {
+  const c = copyFor(kind, service);
   return (
     <>
-      <Hero service={service} d={d} picture={picture} />
+      <Hero service={service} d={d} picture={picture} kind={kind} />
       <section className="section section--navy">
         <div className="container" style={{ maxWidth: 980 }}>
           <Reveal>
@@ -159,13 +217,13 @@ function Cards({ service, d, picture }) {
       <section className="section">
         <div className="container">
           <Reveal>
-            <span className="eyebrow">Our approach</span>
-            <h2 className="h2" style={{ margin: "20px 0 40px" }}>{service.title}, in four moves.</h2>
+            <span className="eyebrow">{c.cardsEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 40px" }}>{c.cardsTitle}</h2>
           </Reveal>
           <div className="pillars">
             {d.steps.map((s, i) => (
               <Reveal className="pillar spotlight" key={s.title} delay={i * 0.08}>
-                <span className="pillar__label">{num(i)} — Step</span>
+                <span className="pillar__label">{num(i)} — {c.stepLabel}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
@@ -177,7 +235,7 @@ function Cards({ service, d, picture }) {
         <div className="container split">
           <Reveal delay={0.1}>
             <IntroIcon service={service} />
-            <span className="eyebrow" style={{ display: "block" }}>What’s included</span>
+            <span className="eyebrow" style={{ display: "block" }}>{c.includedEyebrow}</span>
             <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}.</h2>
             <p className="lead" style={{ marginBottom: 28 }}>{d.intro}</p>
             <Included service={service} columns="1fr" />
@@ -188,22 +246,23 @@ function Cards({ service, d, picture }) {
         </div>
       </section>
       <Questions faqs={d.faqs} title="Questions we hear." />
-      <More slug={service.slug} />
-      <Closing service={service} />
+      <More slug={service.slug} kind={kind} />
+      <Closing service={service} kind={kind} />
     </>
   );
 }
 
 // Layout 3: sticky heading beside numbered rows, a photo band, then a wide checklist.
-function Stacked({ service, d, picture }) {
+function Stacked({ service, d, picture, kind }) {
+  const c = copyFor(kind, service);
   return (
     <>
-      <Hero service={service} d={d} picture={picture} />
+      <Hero service={service} d={d} picture={picture} kind={kind} />
       <section className="section">
         <div className="container svc-sticky">
           <Reveal className="svc-sticky__head">
             <IntroIcon service={service} />
-            <span className="eyebrow" style={{ display: "block" }}>The process</span>
+            <span className="eyebrow" style={{ display: "block" }}>{c.stackedEyebrow}</span>
             <h2 className="h2" style={{ margin: "20px 0 24px" }}>{service.title}.</h2>
             <p className="lead">{d.intro}</p>
           </Reveal>
@@ -231,25 +290,25 @@ function Stacked({ service, d, picture }) {
       <section className="section">
         <div className="container">
           <Reveal>
-            <span className="eyebrow">What’s included</span>
-            <h2 className="h2" style={{ margin: "20px 0 36px" }}>Included in {service.title.toLowerCase()}.</h2>
+            <span className="eyebrow">{c.includedEyebrow}</span>
+            <h2 className="h2" style={{ margin: "20px 0 36px" }}>{c.stackedIncluded}</h2>
           </Reveal>
           <Reveal><Included service={service} columns="repeat(auto-fit, minmax(260px, 1fr))" /></Reveal>
         </div>
       </section>
       <Questions faqs={d.faqs} title="Before you ask." />
-      <More slug={service.slug} />
-      <Closing service={service} />
+      <More slug={service.slug} kind={kind} />
+      <Closing service={service} kind={kind} />
     </>
   );
 }
 
-export default function ServiceLayout({ service, d }) {
+export default function ServiceLayout({ service, d, kind = "service" }) {
   const picture = images[d.image] || images.physicianLaptop;
   const Layout = d.layout === 2 ? Cards : d.layout === 3 ? Stacked : Timeline;
   return (
     <div className="accent-scope" style={{ "--accent": d.accent }}>
-      <Layout service={service} d={d} picture={picture} />
+      <Layout service={service} d={d} picture={picture} kind={kind} />
     </div>
   );
 }

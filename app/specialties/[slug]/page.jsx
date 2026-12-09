@@ -1,14 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
-import { images, services } from "@/lib/data";
 import { specialtyPages } from "@/lib/specialties";
+import { specialtyDetails } from "@/lib/specialtyDetails";
 import { pageMeta, siteUrl, siteName } from "@/lib/seo";
-import PageHero from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
-import Icon from "@/components/Icon";
-import CTA from "@/components/CTA";
-import ServiceTiles from "@/components/ServiceTiles";
+import ServiceLayout from "@/components/ServiceLayouts";
 
 export const dynamicParams = false;
 
@@ -21,10 +15,11 @@ const find = (slug) => specialtyPages.find((s) => s.slug === slug);
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = find(slug);
-  if (!s) return {};
+  const d = specialtyDetails[slug];
+  if (!s || !d) return {};
   return pageMeta({
     title: `Medical Billing for ${s.name} Practices`,
-    description: `Medical billing, claims, denial management and A/R follow-up for ${s.name.toLowerCase()} practices. ${siteName} serves physicians from New York across the US.`,
+    description: `${d.lead} ${siteName} supports ${s.name.toLowerCase()} practices from New York across the US.`,
     path: `/specialties/${s.slug}`,
   });
 }
@@ -32,10 +27,30 @@ export async function generateMetadata({ params }) {
 export default async function SpecialtyPage({ params }) {
   const { slug } = await params;
   const s = find(slug);
-  if (!s) notFound();
+  const base = specialtyDetails[slug];
+  if (!s || !base) notFound();
 
-  const picture = images[s.image] || images.physicianLaptop;
-  const others = specialtyPages.filter((o) => o.slug !== s.slug);
+  // Shape the specialty like a service so the shared layouts can render it.
+  const service = {
+    slug: s.slug,
+    icon: s.icon,
+    title: s.name,
+    short: base.lead,
+    body: `Each specialty has its own coding patterns, payer rules and documentation requirements. Below are the kinds of ${s.name.toLowerCase()} practices we are prepared to support. Ask us about yours.`,
+    points: s.types,
+  };
+  const d = {
+    ...base,
+    image: s.image,
+    steps: base.diffs,
+    faqs: [
+      ...base.faqs,
+      {
+        q: `Which ${s.name.toLowerCase()} practice types can you support?`,
+        a: `We are prepared to support ${s.types.length} kinds of ${s.name.toLowerCase()} practices, including ${s.types.slice(0, 3).join("; ")}. Ask us about yours and we will tell you plainly how we would approach it.`,
+      },
+    ],
+  };
 
   const jsonLd = [
     {
@@ -43,7 +58,7 @@ export default async function SpecialtyPage({ params }) {
       "@type": "Service",
       name: `Medical billing for ${s.name} practices`,
       serviceType: `${s.name} medical billing`,
-      description: `Medical billing and revenue cycle support for ${s.name.toLowerCase()} practices.`,
+      description: base.intro,
       areaServed: "US",
       url: `${siteUrl}/specialties/${s.slug}`,
       provider: { "@type": "ProfessionalService", name: siteName, url: siteUrl },
@@ -62,97 +77,7 @@ export default async function SpecialtyPage({ params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHero
-        eyebrow="Specialties"
-        title={s.name}
-        lead={`Medical billing and revenue cycle support for ${s.name.toLowerCase()} practices.`}
-        image={picture}
-        crumb={s.name}
-      />
-
-      <section className="section">
-        <div className="container split">
-          <Reveal className="media media--wide media--mono media--wipe">
-            <img src={picture} alt={`${s.name} medical billing`} loading="lazy" />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <span className="service-block__icon" style={{ marginBottom: 20 }}>
-              <Icon name={s.icon} size={26} />
-            </span>
-            <span className="eyebrow" style={{ display: "block" }}>Specialty-aware billing</span>
-            <h2 className="h2" style={{ margin: "20px 0 24px" }}>Billing for {s.name.toLowerCase()}.</h2>
-            <p className="lead">
-              Each specialty has its own coding patterns, payer rules and documentation requirements. Below are the
-              kinds of {s.name.toLowerCase()} practices we are prepared to support. Ask us about yours.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section section--gray">
-        <div className="container">
-          <Reveal>
-            <span className="eyebrow">Practice types</span>
-            <h2 className="h2" style={{ margin: "20px 0 40px" }}>Where we can help.</h2>
-          </Reveal>
-          <Reveal>
-            <ul
-              className="check-list"
-              style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", columnGap: 56, marginTop: 0 }}
-            >
-              {s.types.map((t) => (
-                <li key={t}>
-                  <Check size={18} aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingBottom: 0 }}>
-        <div className="container">
-          <Reveal>
-            <span className="eyebrow">What we handle</span>
-            <h2 className="h2" style={{ margin: "20px 0 0" }}>
-              The full revenue cycle for {s.name.toLowerCase()}.
-            </h2>
-          </Reveal>
-        </div>
-      </section>
-      <section className="service-tiles-wrap" style={{ marginTop: 0, paddingTop: 40, paddingBottom: 72 }}>
-        <div className="container">
-          <ServiceTiles pages />
-        </div>
-      </section>
-
-      <section className="section section--gray">
-        <div className="container">
-          <Reveal>
-            <span className="eyebrow">Other specialties</span>
-            <h2 className="h2" style={{ margin: "20px 0 40px" }}>More specialties we support.</h2>
-          </Reveal>
-          <Reveal>
-            <ul className="tags tags--links">
-              {others.map((o, i) => (
-                <li key={o.slug}>
-                  <Link href={`/specialties/${o.slug}`}>
-                    {o.name}
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      <CTA
-        showServicesLink={false}
-        title={`Talk to us about ${s.name.toLowerCase()} billing.`}
-        text="Start with a consultation. We’ll review how your revenue cycle runs today and recommend where support will make the biggest difference."
-      />
+      <ServiceLayout service={service} d={d} kind="specialty" />
     </>
   );
 }
