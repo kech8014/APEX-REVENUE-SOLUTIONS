@@ -62,15 +62,11 @@ export default function PrivacyPage() {
             </p>
 
             <h2>Service providers</h2>
-            <p>We use a small number of providers to run our business, each only for the purpose listed:</p>
-            <ul>
-              <li><strong>Vercel</strong> hosts this website.</li>
-              <li><strong>Microsoft 365</strong> provides our email.</li>
-              <li><strong>Resend</strong> delivers consultation requests from the website to our team inbox.</li>
-              <li><strong>Cloudflare</strong> may provide a security check on our forms to confirm a request comes from a person.</li>
-              <li>Some images and videos on this website load from <strong>Unsplash</strong> and <strong>Mixkit</strong>,
-                which receive the technical information any website request includes.</li>
-            </ul>
+            <p>
+              We use trusted service providers to host this website, run our email and deliver consultation requests to
+              our team. They process information only on our behalf and only to provide those services to us. We do not
+              sell or rent personal information.
+            </p>
             <p>We may also disclose information if required by law, or to protect our rights, our clients or others.</p>
 
             <h2>Protected health information</h2>
