@@ -9,7 +9,7 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const UPDATED = "December 9, 2026";
+const UPDATED = "December 11, 2026";
 
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${contact.email}`}>{contact.email}</a>;
@@ -31,6 +31,8 @@ export default function PrivacyPage() {
               When you request a consultation or contact us, we collect the details you provide, such as your name, email,
               phone number, practice and message. Our hosting provider also records basic technical information, such as
               IP address and browser type, to run and secure the website. We do not use advertising or tracking cookies.
+              The map on our contact page is provided by Google Maps, which may set its own cookies under Google’s privacy
+              policy.
             </p>
 
             <h2>How we use it</h2>
@@ -38,6 +40,12 @@ export default function PrivacyPage() {
               We use this information to respond to you, provide our services, protect the website and meet legal
               obligations. We do not sell personal information. We share it only with service providers that help us run
               our website and email, or when required by law.
+            </p>
+
+            <h2>How long we keep it and how we protect it</h2>
+            <p>
+              We keep inquiry information only as long as we need it to respond to you and for our business records. We
+              protect it with encrypted connections and limit access to the people who need it.
             </p>
 
             <h2>Protected health information</h2>
