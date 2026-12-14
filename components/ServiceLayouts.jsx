@@ -85,6 +85,38 @@ function Questions({ faqs }) {
   );
 }
 
+function Review({ service, d }) {
+  if (!d.denials && !d.audit) return null;
+  return (
+    <section className="section section--gray">
+      <div className="container split" style={{ alignItems: "start" }}>
+        {d.denials && (
+          <Reveal>
+            <span className="eyebrow">Common denials</span>
+            <h2 className="h2" style={{ margin: "20px 0 28px" }}>Why {service.title.toLowerCase()} claims are denied.</h2>
+            <ul className="check-list" style={{ marginTop: 0 }}>
+              {d.denials.map((p) => (
+                <li key={p}><Check size={18} aria-hidden="true" />{p}</li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
+        {d.audit && (
+          <Reveal delay={0.1}>
+            <span className="eyebrow">Free claims audit</span>
+            <h2 className="h2" style={{ margin: "20px 0 28px" }}>What we review first.</h2>
+            <ul className="check-list" style={{ marginTop: 0 }}>
+              {d.audit.map((p) => (
+                <li key={p}><Check size={18} aria-hidden="true" />{p}</li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function More({ slug, kind }) {
   const spec = kind === "specialty";
   const loc = kind === "location";
@@ -151,7 +183,7 @@ function Hero({ service, d, picture, kind }) {
   return (
     <PageHero
       eyebrow={kind === "location" ? "Locations" : kind === "specialty" ? "Specialties" : "Services"}
-      title={service.title}
+      title={service.heading || service.title}
       lead={service.short}
       image={picture}
       crumb={service.title}
@@ -216,6 +248,7 @@ function Timeline({ service, d, picture, kind }) {
           <Reveal><Included service={service} /></Reveal>
         </div>
       </section>
+      <Review service={service} d={d} />
       <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
@@ -269,6 +302,7 @@ function Grid({ service, d, picture, kind }) {
           <Reveal><Included service={service} /></Reveal>
         </div>
       </section>
+      <Review service={service} d={d} />
       <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
@@ -319,6 +353,7 @@ function Stacked({ service, d, picture, kind }) {
           <Reveal><Included service={service} columns="repeat(auto-fit, minmax(260px, 1fr))" /></Reveal>
         </div>
       </section>
+      <Review service={service} d={d} />
       <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
@@ -363,6 +398,7 @@ function Tabs({ service, d, picture, kind }) {
           <Reveal><Included service={service} columns="repeat(auto-fit, minmax(260px, 1fr))" /></Reveal>
         </div>
       </section>
+      <Review service={service} d={d} />
       <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
@@ -405,6 +441,7 @@ function Accordion({ service, d, picture, kind }) {
           <Reveal><Included service={service} /></Reveal>
         </div>
       </section>
+      <Review service={service} d={d} />
       <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
@@ -451,6 +488,7 @@ function BigNumbers({ service, d, picture, kind }) {
           <Reveal><Included service={service} columns="repeat(auto-fit, minmax(280px, 1fr))" /></Reveal>
         </div>
       </section>
+      <Review service={service} d={d} />
       <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />
@@ -496,6 +534,7 @@ function SplitScreen({ service, d, picture, kind }) {
           </Reveal>
         </div>
       </section>
+      <Review service={service} d={d} />
       <Questions faqs={d.faqs} />
       <More slug={service.slug} kind={kind} />
       <Closing service={service} kind={kind} />

@@ -63,14 +63,6 @@ export default function RootLayout({ children }) {
                 "Medical billing, claims submission, denial management and A/R recovery for physicians and independent practices.",
               image: "https://apexrevsolutions.com/brand/apex-logo-full.png",
               logo: "https://apexrevsolutions.com/brand/apex-logo.png",
-              openingHoursSpecification: [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                  opens: "08:00",
-                  closes: "18:00",
-                },
-              ],
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "Revenue cycle services",
